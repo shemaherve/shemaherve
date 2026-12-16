@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { collect } from './fetch.mjs';
 import { loadData, shares, streaks } from './metrics.mjs';
 import { stats, languages, streak } from './charts.mjs';
+import { stack } from './content.mjs';
 import { themes } from './svg.mjs';
 import { header, portrait } from './header.mjs';
 import { readFile } from 'node:fs/promises';
@@ -76,4 +77,39 @@ test('header uses 1600 cells and accepts an eight-letter name', async () => {
   const card = header(themes.dark, { ...config, name: 'ABCDEFGH' }, pixels);
   assert.match(card.body, /class="beam"/);
   assert.doesNotMatch(card.body, /NaN|undefined/);
+});
+
+test('account totals survive public refreshes without changing the actual calendar', () => {
+  const data = {
+    days: [{ date: '2026-12-16', count: 2, level: 1 }], total: 2,
+    repos: 20, commits: 2, prs: 0, issues: 0, followers: 16, stars: 0
+  };
+  const totals = { repositories: 84, contributions: 1000 };
+  for (const t of Object.values(themes)) {
+    assert.match(stats(t, data, totals).body, />84<\/text>/);
+    assert.match(stats(t, data, { repositories: null }).body, />20<\/text>/);
+    const calendar = streak(t, data, totals);
+    assert.match(calendar.body, />1,000<\/text>/);
+    assert.match(calendar.alt, /Current streak: 1 day/);
+    assert.match(streak(t, data).alt, /Contributions: 2 /);
+  }
+  assert.equal(data.total, 2);
+  assert.equal(data.repos, 20);
+});
+
+test('featured technologies use brand colors without assigning framework percentages', () => {
+  const tools = [
+    { name: 'Go', icon: 'go' }, { name: 'PHP', icon: 'php' },
+    { name: 'Node.js', icon: 'nodedotjs', with: { name: 'Express', icon: 'express' } }
+  ];
+  for (const theme of Object.values(themes)) {
+    const tiles = stack(theme, { stack: tools });
+    assert.match(tiles.alt, /Node.js with Express/);
+    assert.equal(new Set([...tiles.body.matchAll(/<path fill="(#[A-F0-9]+)"/g)].map(m => m[1])).size, 4);
+    const sample = { sample: true, languages: { Java: 100 } };
+    const featured = languages(theme, sample, tools);
+    assert.match(featured.body, />Go<\/text>/);
+    assert.doesNotMatch(featured.body, /%|by bytes|Sample data|Java/);
+    assert.match(languages(theme, sample, []).body, />100%<\/text>/);
+  }
 });

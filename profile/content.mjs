@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { Card, group, logo, mark, rect, series, square } from './svg.mjs';
+import { Card, brandColor, group, logo, mark, rect, series, square } from './svg.mjs';
 
 export function about(t, { about: entries }) {
   const card = new Card(t, 1280, 338, 'About me. ' + entries.map(e => e.date + ' — ' + e.message).join('. '));
@@ -25,14 +25,31 @@ export function about(t, { about: entries }) {
 
 export function stack(t, { stack: tools }) {
   const rows = Math.ceil(tools.length / 8);
-  const card = new Card(t, 1280, 130 + rows * 151, 'Stack — ' + tools.map(tool => tool.name).join(', '));
+  const names = tools.map(tool => tool.with ? tool.name + ' with ' + tool.with.name : tool.name);
+  const palette = t.mode === 'dark'
+    ? { card: '#10141C', border: '#273140', text: '#F5F8FC', tile: '#161D28' }
+    : { card: '#F9FBFE', border: '#DCE4EF', text: '#192339', tile: '#FFFFFF' };
+  const card = new Card({ ...t, ...palette, accent: brandColor(t, 'typescript') },
+    1280, 130 + rows * 151, 'Tech stack — ' + names.join(', '));
   card.heading('stack', 'Tech stack');
-  card.body += series(5, i => square(1124 + 24 * i, 42, 18, t.squares[i], 'pop', 140 + i * 50, 4));
-  tools.forEach(({ name, icon }, i) => {
+  const strip = ['go', 'typescript', 'php', 'nodedotjs', 'javascript'];
+  card.body += series(5, i => square(1124 + 24 * i, 42, 18, brandColor(t, strip[i]), 'pop', 140 + i * 50, 4));
+  tools.forEach(({ name, icon, with: partner }, i) => {
     const x = 42 + i % 8 * 151, y = 98 + Math.floor(i / 8) * 151;
-    const tile = rect(x, y, 137, 137, t.tile, 15, ` stroke="${t.border}" stroke-width="1.5"`) +
-      logo(icon, x + 41.5, y + 22, 54, t.ink) +
-      card.text(name, x + 68.5, y + 112, 20, { anchor: 'middle', animate: false, max: 122 });
+    const color = brandColor(t, icon);
+    let tile = rect(x, y, 137, 137, palette.tile, 15) +
+      rect(x, y, 137, 137, color, 15, ` fill-opacity=".055" stroke="${color}" stroke-opacity=".32" stroke-width="1.5"`);
+    const label = { anchor: 'middle', animate: false, max: 122 };
+    if (partner) {
+      tile += logo(icon, x + 15, y + 20, 49, color) +
+        logo(partner.icon, x + 76, y + 22, 45, brandColor(t, partner.icon)) +
+        card.text(name, x + 68.5, y + 93, 19, label) +
+        card.text('+ ' + partner.name, x + 68.5, y + 117, 17, label);
+    } else {
+      if (icon === 'javascript') tile += rect(x + 41.5, y + 22, 54, 54, '#242424');
+      tile += logo(icon, x + 41.5, y + 22, 54, color) +
+        card.text(name, x + 68.5, y + 112, 20, label);
+    }
     card.body += group(tile, 'flip', i * 82 + 100);
   });
   return card;

@@ -1,15 +1,15 @@
-import { Card, group, rect, series, square } from './svg.mjs';
+import { Card, brandColor, group, rect, series, square } from './svg.mjs';
 import { month, range, shares, streaks } from './metrics.mjs';
 
 const format = n => n.toLocaleString('en-US');
 
-export function stats(t, data) {
+export function stats(t, data, totals = {}) {
   const columns = [
     ['Commits', data.commits], ['PRs', data.prs], ['Issues', data.issues],
-    ['Stars', data.stars], ['Repos', data.repos]
+    ['Stars', data.stars], ['Repos', totals.repositories ?? data.repos]
   ];
   const details = columns.map(([label, n]) => `${label}: ${format(n)}`).join(', ');
-  const card = new Card(t, 630, 390, `GitHub activity for ${range(data.days)} and public repository totals. ${details}, followers: ${format(data.followers)}`);
+  const card = new Card(t, 630, 390, `GitHub activity for ${range(data.days)} and repository totals. ${details}, followers: ${format(data.followers)}`);
   card.heading('stats', 'GitHub stats', `${format(data.followers)} followers`, data.sample);
   const max = Math.max(1, ...columns.map(([, n]) => n));
   const s = t.squares;
@@ -30,7 +30,34 @@ export function stats(t, data) {
   return card;
 }
 
-export function languages(t, data) {
+// Framework usage cannot be calculated from the repository language byte counts.
+// Use a pixel-art code glyph for the hand-picked list, keeping the byte chart optional.
+function featuredLanguages(t, entries) {
+  if (entries.length > 8) throw Error('Choose up to eight featured languages and frameworks.');
+  const title = 'Languages & frameworks';
+  const card = new Card(t, 630, 390, title + ' — ' + entries.map(e => e.name).join(', '));
+  card.heading('code', title);
+  const glyph = [
+    '..........', '...../....', '..<../.>..', '.<.../..>.',
+    '<..../...>', '<.../....>', '.<../...>.', '..<./..>..',
+    '..../.....', '..........'
+  ];
+  const ink = { '<': brandColor(t, 'go'), '/': brandColor(t, 'nodedotjs'), '>': brandColor(t, 'php') };
+  card.body += series(100, i => {
+    const x = i % 10, y = Math.floor(i / 10);
+    return square(36 + x * 26, 99 + y * 26, 22, ink[glyph[y][x]] ?? t.squares[0], 'pop', 110 + 14 * i, 4);
+  });
+  const pitch = Math.min(44, 264 / entries.length);
+  entries.forEach(({ name, icon }, i) => {
+    const y = 234 + (i - (entries.length - 1) / 2) * pitch;
+    card.body += group(square(326, y - 17, 18, brandColor(t, icon), null, 0, 4) +
+      card.text(name, 360, y, 22, { max: 239, animate: false }), 'rise', 220 + i * 145);
+  });
+  return card;
+}
+
+export function languages(t, data, featured) {
+  if (featured?.length) return featuredLanguages(t, featured);
   const portions = shares(data.languages);
   const legend = portions.map(p => `${p.name} ${p.pct}%`).join(', ');
   const card = new Card(t, 630, 390, 'Public repositories by language size. ' + (legend || 'No language data.'));
@@ -53,16 +80,22 @@ export function languages(t, data) {
   return card;
 }
 
-export function streak(t, data) {
+export function streak(t, data, totals = {}) {
   const { days } = data;
   const { current, longest } = streaks(days);
+  const hasAccountTotal = totals.contributions != null;
   const summary = [
-    ['Contributions', format(data.total), range(days)],
+    [hasAccountTotal ? 'All contributions' : 'Contributions', format(totals.contributions ?? data.total), range(days)],
     ['Current streak', dayCount(current), range(current) || 'As of ' + range(days.slice(-1))],
     ['Longest streak', dayCount(longest), range(longest) || 'No active days']
   ];
-  const card = new Card(t, 1280, 350, summary.map(([k, v, d]) => `${k}: ${v} (${d})`).join('. '));
-  card.heading('fire', 'Contribution streak', '', data.sample);
+  const scope = hasAccountTotal ? 'Calendar and streaks cover public activity. ' : '';
+  const card = new Card(t, 1280, 350, scope + summary.map(([k, v, d]) => `${k}: ${v} (${d})`).join('. '));
+  card.heading('fire', hasAccountTotal ? 'Public contribution streak' : 'Contribution streak');
+  if (data.sample) {
+    card.alt += ' (Sample data)';
+    card.body += card.text('Sample data', 865, 59, 21, { color: t.ink, anchor: 'end' });
+  }
   const offset = new Date(days[0].date).getUTCDay();
   const weeks = Math.ceil((days.length + offset) / 7);
   const dx = 770 / weeks, size = dx - 2.5;

@@ -4,6 +4,19 @@
   "fullName": "Dusabe Shema Herve",
   "role": "Full-stack & mobile developer · UI/UX designer",
   "location": "Kigali, Rwanda",
+  "totals": {
+    "repositories": 84,
+    "contributions": 1000
+  },
+  "languages": [
+    { "name": "Go (Golang)", "icon": "go" },
+    { "name": "Node.js + Express", "icon": "nodedotjs" },
+    { "name": "PHP", "icon": "php" },
+    { "name": "Next.js", "icon": "nextdotjs" },
+    { "name": "TypeScript", "icon": "typescript" },
+    { "name": "React.js", "icon": "react" },
+    { "name": "Tailwind CSS", "icon": "tailwindcss" }
+  ],
   "photo": {
     "src": "assets/shema.jpg",
     "crop": { "left": 152, "top": 75, "width": 134, "height": 134 },
@@ -16,18 +29,18 @@
     { "message": "Start building full-stack apps with JavaScript", "date": "2022" }
   ],
   "stack": [
-    { "name": "React", "icon": "react" },
+    { "name": "Go", "icon": "go" },
+    { "name": "Node.js", "icon": "nodedotjs", "with": { "name": "Express", "icon": "express" } },
+    { "name": "PHP", "icon": "php" },
     { "name": "Next.js", "icon": "nextdotjs" },
     { "name": "TypeScript", "icon": "typescript" },
+    { "name": "React.js", "icon": "react" },
+    { "name": "Tailwind CSS", "icon": "tailwindcss" },
     { "name": "JavaScript", "icon": "javascript" },
-    { "name": "Tailwind", "icon": "tailwindcss" },
     { "name": "HTML", "icon": "html5" },
     { "name": "CSS", "icon": "css" },
     { "name": "Figma", "icon": "figma" },
-    { "name": "Go", "icon": "go" },
-    { "name": "Node.js", "icon": "nodedotjs" },
     { "name": "Python", "icon": "python" },
-    { "name": "PHP", "icon": "php" },
     { "name": "Java", "icon": "openjdk" },
     { "name": "MySQL", "icon": "mysql" },
     { "name": "Git", "icon": "git" },

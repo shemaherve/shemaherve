@@ -40,7 +40,8 @@ for (const [, id, percent, alt] of pictures) {
     assert.match(svg, /@keyframes /, file);
     assert.match(svg, /animation-duration:12s;animation-iteration-count:infinite/, file);
     assert.match(svg, /prefers-reduced-motion:reduce\)\{\*\{animation:none!important\}/, file);
-    const shouldLabel = Boolean(data.sample) && ['stats', 'languages', 'streak'].includes(id);
+    const usesData = id === 'stats' || id === 'streak' || (id === 'languages' && !config.languages?.length);
+    const shouldLabel = Boolean(data.sample) && usesData;
     assert.equal(svg.includes('>Sample data</text>'), shouldLabel, file);
     // A second, independent SVG decoder verifies dimensions and rasterization.
     const { info } = await sharp(Buffer.from(svg)).png().toBuffer({ resolveWithObject: true });

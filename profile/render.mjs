@@ -7,6 +7,11 @@ import { loadData } from './metrics.mjs';
 
 const dir = new URL('cards/', import.meta.url);
 const config = JSON.parse(await readFile(new URL('config.json', import.meta.url)));
+for (const value of Object.values(config.totals ?? {})) {
+  if (value != null && (!Number.isSafeInteger(value) || value < 0)) {
+    throw Error('Profile totals must be non-negative integers or null to use the public GitHub value.');
+  }
+}
 if (config.about.length !== 4 || config.projects.length !== 4 || config.links.length !== 4 ||
     !config.stack.length || config.stack.length > 16) {
   throw Error('Expected four about entries, four projects, four links and one to sixteen tools.');
@@ -40,8 +45,9 @@ const rows = [
   [await image('header', t => header(t, config, pixels))],
   [await image('about', t => about(t, config))],
   [await image('stack', t => stack(t, config))],
-  [await image('stats', t => stats(t, data), 49), await image('languages', t => languages(t, data), 49)],
-  [await image('streak', t => streak(t, data))],
+  [await image('stats', t => stats(t, data, config.totals), 49),
+    await image('languages', t => languages(t, data, config.languages), 49)],
+  [await image('streak', t => streak(t, data, config.totals))],
   [await image('projects', projectsHeading)],
   [await projects[0](), await projects[1]()],
   [await projects[2](), await projects[3]()],

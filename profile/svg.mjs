@@ -5,17 +5,19 @@ import * as simpleIcons from 'simple-icons';
 
 const require = createRequire(import.meta.url);
 const font = await readFile(require.resolve('@fontsource/jetbrains-mono/files/jetbrains-mono-latin-600-normal.woff2'));
-const icons = new Map(Object.values(simpleIcons).map(icon => [icon.slug, icon.path]));
+const icons = new Map(Object.values(simpleIcons).map(icon => [icon.slug, icon]));
 const fonts = new Map();
 
 export const themes = {
   light: {
+    mode: 'light',
     card: '#FBF3EC', border: '#EAD3CC', text: '#1E0B0C', muted: '#7A5E5A',
     squares: ['#F1E2DD', '#F7C6BF', '#F08A80', '#E1141A', '#9A0B10'],
     portrait: ['#620810', '#9A0B10', '#C60D15', '#E1141A', '#EE544E', '#F08A80', '#F7C6BF'],
     accent: '#E1141A', ink: '#9A0B10', tile: '#F8EAE3', shine: '#FFAEA0'
   },
   dark: {
+    mode: 'dark',
     card: '#140A0B', border: '#2E1A1C', text: '#FBF3EC', muted: '#A98F8B',
     squares: ['#24100F', '#5A0D12', '#9A1218', '#E1141A', '#FF5A5E'],
     portrait: ['#FFABA4', '#FF7873', '#FF5A5E', '#E1141A', '#BB1018', '#9A1218', '#5A0D12'],
@@ -85,8 +87,26 @@ export function mark(name, x, y, size, color, ms = 0) {
   return group(body, 'pop', ms);
 }
 
+// Adjust low-contrast brand colors against the backgrounds in each theme.
+const brandVariants = {
+  light: {
+    react: '#087EA4', go: '#008DAF', tailwindcss: '#078CAB', nodedotjs: '#388438',
+    openjdk: '#D66B09', githubactions: '#1468CB', php: '#6569A1'
+  },
+  dark: {
+    nextdotjs: '#FFFFFF', express: '#E3E8EF', nodedotjs: '#82CC63',
+    php: '#A7A9E2', typescript: '#579BEE', openjdk: '#FFA13D', python: '#5CA8E0',
+    mysql: '#71BBE5', css: '#B589F6', githubactions: '#589DFF', tailwindcss: '#26C5DF'
+  }
+};
+
+export function brandColor(t, slug) {
+  const icon = icons.get(slug);
+  return brandVariants[t.mode][slug] ?? (icon ? '#' + icon.hex : t.text);
+}
+
 export function logo(slug, x, y, size, color) {
-  const path = icons.get(slug);
+  const path = icons.get(slug)?.path;
   const fallback = slug === 'linkedin'
     ? '<rect x="2" y="2" width="20" height="20" rx="2"/><path d="M7 10v7M7 6v1m4 10v-7m0 3a3 3 0 016 0v4"/>'
     : '<path d="M8 5L1 12l7 7M16 5l7 7-7 7M14 3l-4 18"/>';
