@@ -13,12 +13,12 @@
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="GitHub activity for Dec 14, 2025 – Dec 16, 2026 and public repository totals. Commits: 24, PRs: 0, Issues: 0, Stars: 0, Repos: 20, followers: 16"></picture>
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img src="profile/cards/languages-light.svg" width="49%" alt="Public repositories by language size. Java 38%, CSS 19%, HTML 18%, JavaScript 12%, PHP 9%, TypeScript 4%"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="GitHub activity for Dec 14, 2025 – Dec 16, 2026 and public repository totals. Commits: 25, PRs: 0, Issues: 0, Stars: 0, Repos: 20, followers: 16"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img src="profile/cards/languages-light.svg" width="49%" alt="Public repositories by language size. Java 38%, CSS 18%, HTML 17%, JavaScript 14%, PHP 9%, TypeScript 4%"></picture>
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" width="100%" alt="Contributions: 34 (Dec 14, 2025 – Dec 16, 2026). Current streak: 0 days (As of Dec 16, 2026). Longest streak: 3 days (Mar 9 – Mar 11, 2026)"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" width="100%" alt="Contributions: 35 (Dec 14, 2025 – Dec 16, 2026). Current streak: 1 day (Dec 16, 2026). Longest streak: 3 days (Mar 9 – Mar 11, 2026)"></picture>
 </p>
 
 <p align="center">
