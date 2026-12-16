@@ -1,0 +1,72 @@
+{
+  "username": "shemaherve",
+  "name": "SHEMA",
+  "fullName": "Dusabe Shema Herve",
+  "role": "Full-stack & mobile developer · UI/UX designer",
+  "location": "Kigali, Rwanda",
+  "photo": {
+    "src": "assets/shema.jpg",
+    "crop": { "left": 152, "top": 75, "width": 134, "height": 134 },
+    "outline": "M0 106 L11 102 25 89 33 88 31 79 28 70 29 57 31 39 Q37 8 64 9 Q89 7 101 37 L104 63 104 73 113 81 109 90 105 94 101 93 95 107 108 106 115 111 121 127 133 150 H0 Z"
+  },
+  "about": [
+    { "message": "Build a GitHub profile out of animated squares", "date": "today" },
+    { "message": "Explore CSS animation inside SVG images", "date": "this week" },
+    { "message": "Automate my GitHub metrics with Actions", "date": "last month" },
+    { "message": "Start building full-stack apps with JavaScript", "date": "2022" }
+  ],
+  "stack": [
+    { "name": "React", "icon": "react" },
+    { "name": "Next.js", "icon": "nextdotjs" },
+    { "name": "TypeScript", "icon": "typescript" },
+    { "name": "JavaScript", "icon": "javascript" },
+    { "name": "Tailwind", "icon": "tailwindcss" },
+    { "name": "HTML", "icon": "html5" },
+    { "name": "CSS", "icon": "css" },
+    { "name": "Figma", "icon": "figma" },
+    { "name": "Go", "icon": "go" },
+    { "name": "Node.js", "icon": "nodedotjs" },
+    { "name": "Python", "icon": "python" },
+    { "name": "PHP", "icon": "php" },
+    { "name": "Java", "icon": "openjdk" },
+    { "name": "MySQL", "icon": "mysql" },
+    { "name": "Git", "icon": "git" },
+    { "name": "Actions", "icon": "githubactions" }
+  ],
+  "projects": [
+    {
+      "name": "my-latest-portfolio",
+      "url": "https://github.com/shemaherve/my-latest-portfolio",
+      "description": "My portfolio pairs a scroll-driven canvas with an interactive project gallery.",
+      "language": "TypeScript",
+      "tags": ["Next.js", "Motion"]
+    },
+    {
+      "name": "Brog",
+      "url": "https://github.com/shemaherve/Brog",
+      "description": "A blog where authors publish media posts and admins manage roles and access.",
+      "language": "PHP",
+      "tags": ["Blog", "RBAC", "Media"]
+    },
+    {
+      "name": "agaseke_wallet_in_java",
+      "url": "https://github.com/shemaherve/agaseke_wallet_in_java",
+      "description": "A digital wallet that helps students track their savings and manage funds.",
+      "language": "Java",
+      "tags": ["Wallet", "Education"]
+    },
+    {
+      "name": "Leon-infinity",
+      "url": "https://github.com/shemaherve/Leon-infinity",
+      "description": "A responsive web app built around reusable components and shared state.",
+      "language": "TypeScript",
+      "tags": ["Web", "Responsive"]
+    }
+  ],
+  "links": [
+    { "name": "Instagram", "icon": "instagram", "url": "" },
+    { "name": "GitHub", "icon": "github", "url": "https://github.com/shemaherve" },
+    { "name": "LinkedIn", "icon": "linkedin", "url": "" },
+    { "name": "Email", "icon": "gmail", "url": "mailto:dusabeshemaherve@gmail.com" }
+  ]
+}

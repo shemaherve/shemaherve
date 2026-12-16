@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Profile preview · README.md</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font:14px/1.4 system-ui,sans-serif;color:#1f2328}
+  header{position:sticky;top:0;z-index:1;background:#fff;border-bottom:1px solid #d1d9e0}
+  nav,article{width:min(850px,94vw);margin:auto}
+  nav{display:flex;align-items:center;height:58px;gap:8px}
+  nav b{margin-right:auto;font:600 14px ui-monospace,Consolas,monospace}
+  b:before{content:"";display:inline-block;background:#E1141A;border-radius:2px;width:12px;height:12px;margin-right:10px}
+  nav a,button{font:inherit;color:inherit;cursor:pointer;background:#f6f8fa;border:1px solid #d1d9e0;text-decoration:none;border-radius:7px;padding:5px 12px}
+  nav a:focus-visible,button:focus-visible,article a:focus-visible{outline:3px solid #0969da}
+  section{padding:28px 0 40px;scroll-margin-top:58px}
+  #dark{background:#0d1117;color:#f0f6fc}
+  p{margin:0 0 16px;font-size:16px}
+  img{vertical-align:middle;max-width:100%;height:auto;border:0}
+  p:last-child{margin:0}
+  @media(max-width:500px){nav{justify-content:center}nav b{display:none}p{margin-bottom:8px}}
+</style>
+<header><nav aria-label="Preview">
+  <b>README.md</b>
+  <a href="#light">Light</a><a href="#dark">Dark</a>
+  <button id="motion" type="button">Show stills</button>
+</nav></header>
+<main>
+  <section id="light" aria-label="Light theme"><article><!--LIGHT--></article></section>
+  <section id="dark" aria-label="Dark theme"><article><!--DARK--></article></section>
+</main>
+<script>
+  const toggle = document.querySelector('#motion')
+  let still = false
+  toggle.addEventListener('click', () => {
+    still = !still
+    document.querySelectorAll('img').forEach(img => {
+      img.src = img.src.split('?')[0] + (still ? '?still' : '')
+    })
+    toggle.textContent = still ? 'Show animations' : 'Show stills'
+  })
+</script>
+</html>
