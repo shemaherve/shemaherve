@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="GitHub activity for Dec 14, 2025 – Dec 16, 2026 and repository totals. Commits: 25, PRs: 0, Issues: 0, Stars: 0, Repos: 84, followers: 16"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="GitHub activity for Dec 14, 2025 – Dec 16, 2026 and repository totals. Commits: 26, PRs: 0, Issues: 0, Stars: 0, Repos: 84, followers: 16"></picture>
   <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img src="profile/cards/languages-light.svg" width="49%" alt="Languages &amp; frameworks — Go (Golang), Node.js + Express, PHP, Next.js, TypeScript, React.js, Tailwind CSS"></picture>
 </p>
 
