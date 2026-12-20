@@ -13,12 +13,12 @@
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="GitHub activity for Dec 14, 2025 – Dec 19, 2026 and repository totals. Commits: 54, PRs: 0, Issues: 0, Stars: 0, Repos: 84, followers: 30"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="GitHub activity for Dec 21, 2025 – Dec 20, 2026 and repository totals. Commits: 54, PRs: 0, Issues: 0, Stars: 0, Repos: 84, followers: 29"></picture>
   <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img src="profile/cards/languages-light.svg" width="49%" alt="Languages &amp; frameworks — Go (Golang), Node.js + Express, PHP, Next.js, TypeScript, React.js, Tailwind CSS"></picture>
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" width="100%" alt="Calendar and streaks cover public activity. All contributions: 1,000 (Dec 14, 2025 – Dec 19, 2026). Current streak: 3 days (Dec 16 – Dec 18, 2026). Longest streak: 3 days (Mar 9 – Mar 11, 2026)"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" width="100%" alt="Calendar and streaks cover public activity. All contributions: 1,000 (Dec 21, 2025 – Dec 20, 2026). Current streak: 0 days (As of Dec 20, 2026). Longest streak: 3 days (Mar 9 – Mar 11, 2026)"></picture>
 </p>
 
 <p align="center">
